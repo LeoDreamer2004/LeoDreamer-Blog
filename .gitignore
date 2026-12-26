@@ -9,6 +9,7 @@
 /.codex/
 /.aws/
 /0.md
+/*.sh
 .env
 .env.*
 .DS_Store

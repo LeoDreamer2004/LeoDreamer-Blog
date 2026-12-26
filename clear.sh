@@ -1,1 +1,0 @@
-find public -mindepth 1 -maxdepth 1 -not -name '.git' -exec rm -rf {} \;
