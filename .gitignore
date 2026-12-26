@@ -1,0 +1,14 @@
+/public/
+/resources/
+/.hugo_build.lock
+/assets/jsconfig.json
+/tmp/
+/ccfa-workfiles/
+/.crossnote/
+/.vscode/
+/.codex/
+/.aws/
+/0.md
+.env
+.env.*
+.DS_Store

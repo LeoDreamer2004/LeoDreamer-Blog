@@ -1,0 +1,60 @@
+name: Publish blog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-production
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo Extended
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_extended_0.172.4_linux-amd64.tar.gz -o hugo.tar.gz
+          echo 'e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14  hugo.tar.gz' | sha256sum -c -
+          tar -xzf hugo.tar.gz hugo
+
+      - name: Build site
+        run: |
+          "$RUNNER_TEMP/hugo" -D
+          test -s public/index.html
+          cp .nojekyll public/
+
+      - name: Check out the current Pages branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: LeoDreamer2004/LeoDreamer2004.github.io
+          ref: main
+          path: pages
+          ssh-key: ${{ secrets.PAGES_DEPLOY_KEY }}
+
+      - name: Publish changes without rewriting history
+        run: |
+          rsync -a --delete --exclude='/.git' --exclude='/.github' --exclude='/CNAME' public/ pages/
+          cd pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site is unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish LeoDreamer-Blog@${GITHUB_SHA:0:12}"
+          git push origin HEAD:main

@@ -1,0 +1,14 @@
+{{with .Params.references}}
+<div class="article-references">
+    <h4>{{ T "article.references" }}</h4>
+    <ul class="reference-list">
+        {{ range $index, $ref := . }}
+        <li>
+            <span id="reference-{{ add $index 1 }}" name="{{ $ref.alias }}" data-author="{{ $ref.author }}">
+                {{ $ref.text }}
+            </span>
+        </li>
+        {{ end }}
+    </ul>
+</div>
+{{ end }}

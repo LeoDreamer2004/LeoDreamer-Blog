@@ -1,0 +1,9 @@
+<ol>
+    {{ range $index, $link := . }}
+    <li>
+        <a href="{{ $link.url }}" id="related-material-{{ add $index 1 }}" name="{{ $link.alias }}" target="_blank" rel="noopener noreferrer">
+            {{ $link.text }}
+        </a>
+    </li>
+    {{ end }}
+</ol>

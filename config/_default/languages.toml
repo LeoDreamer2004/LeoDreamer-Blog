@@ -1,0 +1,7 @@
+[zh]
+    label  = "简体中文"
+    title  = "LeoDreamer"
+    weight = 1
+
+    [zh.params.sidebar]
+        subtitle = "PKU 不优秀博士生"

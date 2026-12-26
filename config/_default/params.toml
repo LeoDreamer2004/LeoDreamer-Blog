@@ -1,0 +1,44 @@
+mainSections   = ["post"]
+rssFullContent = true
+favicon        = "img/avatar.png"
+
+[footer]
+    since = 2025
+
+[sidebar]
+    emoji    = "💫"
+    subtitle = "Progress in Coding."
+    avatar   = "img/avatar.png"
+
+[article]
+    math = true
+
+    [article.license]
+        enabled = true
+        default = "本文遵循 CC BY-NC-SA 4.0 协议"
+
+[widgets]
+    homepage = [
+        { type = "search" },
+        { type = "archives", params = { limit = 5 } },
+        { type = "categories", params = { limit = 10 } },
+        # { type = "tag-cloud", params = { limit = 10 } },
+    ]
+    page     = [
+         { type = "related-material" },
+         { type = "toc" }
+    ]
+
+[comments]
+    # See complete configuration in config/_default/params.toml
+    enabled  = false
+    provider = "disqus"
+
+# GDPR Cookie Consent Configuration
+# When enabled, analytics and functional cookies require user consent
+[cookies]
+    enabled = false
+
+    [cookies.categories]
+        analytics  = true
+        functional = true

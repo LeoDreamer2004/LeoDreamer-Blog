@@ -1,0 +1,14 @@
+{{ $relatedMaterials := .Context.Params.materials }}
+{{ if $relatedMaterials }}
+    <section class="widget related-materials">
+
+        <div class="widget-icon">
+            {{ partial "helper/icon" "link" }}
+        </div>
+        <h2 class="widget-title section-title">{{ T "article.relatedMaterial" }}</h2>
+
+        <div class="widget--related-materials">
+             {{ partial "article/components/related-material.html" $relatedMaterials }}
+        </div>
+    </section>
+{{ end }}
