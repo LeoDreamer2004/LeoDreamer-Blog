@@ -15,27 +15,27 @@ concurrency:
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       TZ: Asia/Shanghai
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Install Hugo Extended
         working-directory: ${{ runner.temp }}
         run: |
-          curl -fsSL --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_extended_0.172.4_linux-amd64.tar.gz -o hugo.tar.gz
-          echo 'e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14  hugo.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_extended_0.173.1_linux-amd64.tar.gz -o hugo.tar.gz
+          echo '0cc7262712d5e0da6a391c2d50d5aad54c49a7a42cb5e26c34a0ff7621eb3ab7  hugo.tar.gz' | sha256sum -c -
           tar -xzf hugo.tar.gz hugo
 
       - name: Install Dart Sass for the Stack theme
         working-directory: ${{ runner.temp }}
         run: |
-          curl -fsSL --retry 3 https://github.com/sass/dart-sass/releases/download/1.105.1/dart-sass-1.105.1-linux-x64.tar.gz -o sass.tar.gz
-          echo '9046fdd4a31a524a0020298c55d9e155d4c22363ef268e8992574335a72c6a6f  sass.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-linux-x64.tar.gz -o sass.tar.gz
+          echo '984ea3cd59de90485452afba0676abcce7e7bc218c37257c81271fa7e34cd268  sass.tar.gz' | sha256sum -c -
           tar -xzf sass.tar.gz
           echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
@@ -46,7 +46,7 @@ jobs:
           cp .nojekyll public/
 
       - name: Check out the current Pages branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: LeoDreamer2004/LeoDreamer2004.github.io
           ref: main
